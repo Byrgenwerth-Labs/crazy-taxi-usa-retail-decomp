@@ -1,0 +1,45 @@
+function,form,text,evidence
+nlLength,asm,,"1: vector unit 0 works on two copies on the stack, which C can't give; all 88 places in the game have the same ten instructions on lines 101 and 117 of nlvect.h. volatile and the result in a float register: BreakBeachFlag, OnCamInit, Run_Proposal and Put_Fountain match with it, none of them without volatile, three with the result in an ordinary register"
+Timer_Update,uses,T1_COUNT,"4: the lines 99 to 105 of timer.h, inside main and other functions, use the hardware register itself: T1_COUNT at 19FF4C (line 101)"
+Strm_OpenFromBank,uses,BREAKPOINT,"3: break 1, which stops the program for the debugger and which C can't give: 102AEC (line 474)"
+GrabVram,uses,D2_QWC D2_MADR D2_CHCR,"4: the instructions use the hardware registers themselves: D2_QWC at 183744 (line 395), D2_MADR at 183758 (line 396), D2_CHCR at 18376C (line 397)"
+ReplaceVram,uses,D2_QWC D2_MADR D2_CHCR,"4: the instructions use the hardware registers themselves: D2_QWC at 183838 (line 422), D2_MADR at 18384C (line 423), D2_CHCR at 183858 (line 424)"
+Rdr_Vif1Send,uses,D1_TADR D1_QWC D_STAT D1_CHCR,"4: the instructions use the hardware registers themselves: D1_TADR at 183E40 (line 668), D1_QWC at 183E48 (line 667), D_STAT at 183E5C (line 669), D1_CHCR at 183E7C (line 671)"
+Rdr_GifSend,uses,GIF_MODE D2_QWC D2_TADR D_STAT D2_CHCR,"4: the instructions use the hardware registers themselves: GIF_MODE at 183E9C (line 682), D2_QWC at 183EB8 (line 683), D2_TADR at 183EC8 (line 684), D_STAT at 183ED4 (line 685), D2_CHCR at 183EF4 (line 689)"
+Rdr_AADrawSprite,uses,D2_QWC D2_MADR D2_CHCR,"4: the instructions use the hardware registers themselves: D2_QWC at 190988 (line 366), D2_MADR at 1909C0 (line 370) and 1909D4 (line 374), D2_CHCR at 1909E8 (line 377)"
+Timer_Init,uses,T1_MODE T1_COUNT,"4: the instructions use the hardware registers themselves: T1_MODE at 192DA8 (line 42), T1_COUNT at 192DB4 (line 43)"
+nlRotateXSC,asm,,"2: instructions of vector unit 0, which C can't give, from 1953E0 on, on lines 1544 to 1544"
+nlRotateYSC,asm,,"2: instructions of vector unit 0, which C can't give, from 1954B8 on, on lines 1616 to 1616"
+nlRotateZSC,asm,,"2: instructions of vector unit 0, which C can't give, from 195590 on, on lines 1684 to 1684"
+MatrixMultiply,asm,,"2: instructions of vector unit 0, which C can't give, from 19596C on, on lines 2101 to 2101"
+PointMatrixMultiply,asm,,"2: instructions of vector unit 0, which C can't give, from 195B14 on, on lines 2152 to 2152"
+Mpeg_Handler,uses,IPU_CMD ExitHandler,"4 and 5: the instructions use the hardware registers themselves: IPU_CMD at 19F224 (line 324); sync.l and ei: 19F2E0 (line 344), Sony's macro for the end of an interrupt handler"
+Mpeg_DecodeMovieToMem,uses,IPU_CTRL IPU_CMD,"4: the instructions use the hardware registers themselves: IPU_CTRL at 19F508 (line 429), IPU_CMD at 19F534 (line 432)"
+SetDMAtoIPU,uses,D4_TADR D4_QWC D4_CHCR,"4: the instructions use the hardware registers themselves: D4_TADR at 19F6D4 (line 507), D4_QWC at 19F6E4 (line 508), D4_CHCR at 19F6F0 (line 509)"
+SetDMAfromIPU,uses,D3_MADR D3_QWC D3_CHCR,"4: the instructions use the hardware registers themselves: D3_MADR at 19F714 (line 518), D3_QWC at 19F738 (line 523), D3_CHCR at 19F748 (line 525)"
+GetFlags,uses,IPU_CMD,4: the instructions use the hardware registers themselves: IPU_CMD at 19F770 (line 536)
+Ldi_LoadImage,uses,D2_TADR D2_QWC D2_CHCR,"4: the instructions use the hardware registers themselves: D2_TADR at 19F824 (line 72), D2_QWC at 19F834 (line 73), D2_CHCR at 19F840 (line 74)"
+SysTimerInit,uses,T0_COMP T0_COUNT T0_MODE,"4: the instructions use the hardware registers themselves: T0_COMP at 1A1A44 (line 2742), T0_COUNT at 1A1A54 (line 2743), T0_MODE at 1A1A58 (line 2746)"
+SysTimerHandler,uses,T0_COMP T0_MODE T0_COUNT ExitHandler,"4 and 5: the instructions use the hardware registers themselves: T0_COMP at 1A1B58 (line 2850), T0_MODE at 1A1B64 (line 2851), T0_COUNT at 1A1B70 (line 2852); sync.l and ei: 1A1B7C (line 2870), Sony's macro for the end of an interrupt handler"
+SysTimerAdd,uses,T0_COUNT T0_COMP,"4: the instructions use the hardware registers themselves: T0_COUNT at 1A1C10 (line 2907), T0_COMP at 1A1C70 (line 2952)"
+SysTimerGet,uses,T0_COUNT,4: the instructions use the hardware registers themselves: T0_COUNT at 1A1D30 (line 3024)
+SysTimerGetTicks,uses,T0_COUNT,4: the instructions use the hardware registers themselves: T0_COUNT at 1A1D8C (line 3084)
+Strm_GetSize,return,,"9: the frame has 64 bytes, room for a call with nine arguments; without the call it has 48, and 2 of 5 instructions differ. What the call was is a guess, and so is the number of its command. Alias has the same function"
+Set_AD,extern,ad,"22: it loads a word from the table and then a byte from there, eight times (145964 to 1459C0), but mloop.c defines `unsigned short ad[256]`. So nd_pack.c had declared a table of pointers"
+Put_Pass_Ranking,unread,d1,"24: a division by 10 on line 3104, whose test of the divisor is left (139538). Without both values 4 of 74 instructions differ. What was divided is a guess"
+Put_Pass_Ranking,unread,d0,"24: a second division by 10 on line 3105, of which the 10 is left"
+Rdr_ShadowCamInVol,words,(u64) (u32) vifSize,"32: two comparisons in 64 bits, sltu at 18F760 (line 721) and the same on line 732. Without the casts 34 of 90 instructions differ; about 115 other forms don't match either"
+Rdr_PrimLine,words,CLIP_CODE,"33: a macro of ours for what stands four times: all instructions of each use have one line in the original (213, 214, 246, 249)"
+The_Rule_of_BEACHFLAG,unread,cd,"21: the address of Car_Data is put together in full (140254, 14025C) for one store, and the records have a block for the function. Without the pointer 6 of 77 instructions differ, and with it in use 21 or more"
+nd_Exec_Puru2,unread,slot,"30: a division by 6 on line 266, whose test of the divisor is left (1435DC, 1435E4 and 1435E8). Without the value 5 of 315 instructions differ. What was divided is a guess"
+ndPuru2Stop,unread,slot,30: the same on line 521 (143A2C to 143A34). Without the value 5 of 25 instructions differ
+aica_mono,uses,AICA_MASTER,"4: a register of the arcade board: its address stays in a register of the processor for both uses (11B940 and 11B944, line 971). Without volatile 3 of 8 instructions differ"
+aica_stereo,uses,AICA_MASTER,4: the same at 11B960 and 11B964 (line 979). Without volatile 3 of 7 instructions differ
+exec_loop,words,(CourseMode == COURSE_ID_DCM && MiniGame_No != BOX_FLAG,"34: the test of CourseMode is certain here, but it keeps the four comparisons with MiniGame_No apart. Without it the compiler makes a range of them, and 13 of 156 instructions differ"
+Put_Window_SpriteXandY,words,int corner_size = 8;,"35: a local that the records don't have, set once and used many times. With the number itself 51 of 294 instructions differ"
+Put_Window_SpriteXtoY,words,int corner_size = 8;,35: the same. With the number itself 51 of 342 instructions differ
+PAL_SettingLoop,texts,sprPAL.all sprPGER.BIN sprPFRE.BIN sprPSPA.BIN sprPENG.all,"36: five names of files stand in .rodata between pal_guide_s_tbl and route_count, and nothing uses them; the function has two empty blocks, and its lines go from 96 to 370, but it only returns. Without the code 176 bytes of constants are missing. PAL_FreeTexture has the same five in the same order. Which functions loaded them is a guess"
+GetLanguageNo,words,if (select) {,40: both arms are the same: `movn` at 117578 instead of the `sltu` that the compiler makes of the statement when it stands alone. Without the test all 5 instructions differ
+Rdr_VUSkin,words,for (lp = 0; lp < pSkin->numTex; lp++) {,"41: an empty loop up to pSkin->numTex (18DA88 to 18DAA0), which the older build doesn't have. Without it 305 of 385 instructions differ, in another place 292 and more. What it did can't be seen"
+nlObjPutArrow,unread,v,"42: 16 bytes of the frame that nothing uses, at 0x40 behind m; without the local the frame has 80 bytes instead of 96, and 4 of 325 instructions differ. The type is a guess"
+Ps2_ObjPutAlphaArrow,unread,v,42: as in nlObjPutArrow: 4 of 325 instructions differ without it

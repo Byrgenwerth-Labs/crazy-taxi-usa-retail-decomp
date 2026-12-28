@@ -1,0 +1,17 @@
+{
+  "name": "Crazy Taxi (USA)",
+  "exe": "SLUS_202.02.debug",
+  "release": "SLUS_202.02",
+  "sha1": "fab54b6ffe5f58d67358c2111cd437226e26f299",
+  "older": "2001-04-08/SLUS_202.02",
+  "older_sha1": "ba97de47c251c53c248ba571ba097769d9586a99",
+  "whole_files": true,
+  "not_in_source": [
+    "ct_lscr_1_tex",
+    "ct_lscr_2_tex",
+    "ct_lscr_3_tex",
+    "ct_lscr_4_tex",
+    "ct_lscr_5_tex",
+    "ct_lscr_6_tex"
+  ]
+}

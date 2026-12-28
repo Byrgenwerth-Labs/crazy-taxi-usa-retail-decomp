@@ -1,0 +1,3 @@
+header,line,name,prototype,copies,size,address
+ct/game/logic/inc/adv_pack.c,81,gdc_CourseAdvLoadSub,"void gdc_CourseAdvLoadSub(int *chg_tbl, int type)",1,100,0x0017A1D8
+ct/game/logic/inc/adv_pack.c,89,gdc_CourseAdvLoadReq,"void gdc_CourseAdvLoadReq(REC_CAR_DATA *recCarDataAdv, REPLAY_CHANGE_DATA *chgdata, int chgNo)",1,1996,0x0017A240
