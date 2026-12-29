@@ -1,5 +1,7 @@
 # Source rules
 
+**Before any code is left out of this project, for whatever reason, the project's owner has to be asked.** That goes for people and for AI agents alike.
+
 What counts: every instruction and every address is the original's (`python tools/compare.py`), and `build/bin/rules` has no [match] finding. The aim is source that a programmer of 2001 could have written and that reads well; the bytes are its proof.
 **This is the build of 2001-04-08 with changes.** That one is finished ([crazy-taxi-usa-decomp](https://github.com/lemiur/crazy-taxi-usa-decomp)), and its source is the start for every function that is still to do: find what changed, and change nothing else. A name, comment or number that is only right for the older build has to go.
 **Which odd forms are accepted** stands in NOTES.md and, function by function, in `config/accepted.csv`. `config/proposed.csv` has what waits for a decision; at the moment it is empty.
