@@ -1,10 +1,42 @@
-# Crazy Taxi decompilation (USA, the version that was sold)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Crazy Taxi. USA, as it was sold. Its records were left behind. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A byte-matching decompilation of Crazy Taxi*<br>
+*(PlayStation 2, USA): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A byte-matching decompilation of **Crazy Taxi** for the PlayStation 2, in the USA version from the shop (`SLUS_202.02`). It is C, and optimised.
 
-It builds on the finished [decompilation of the build of 8 April 2001](https://github.com/lemiur/crazy-taxi-usa-decomp), an earlier state of the same source whose executable still has all debug info. The version from the shop has lost most of that, but not the names of its functions and variables. So the names, addresses, code and data come from this game, and types, prototypes and locals from the older build's records.
+It builds on the finished [decompilation of the build of 8 April 2001](https://github.com/Byrgenwerth-Labs/crazy-taxi-usa-decomp), an earlier state of the same source whose executable still has all debug info. The version from the shop has lost most of that, but not the names of its functions and variables. So the names, addresses, code and data come from this game, and types, prototypes and locals from the older build's records.
 
 **2,012 of 2,017 functions compile to the original's bytes:** 656,884 of 659,744 bytes (99.57 %). 1,837 of them are the older build's source as it was, 158 are changed, 15 are new, and 2 are open there. Five functions (2,860 bytes) are open, all of them in the older build's decompilation, too. Their best versions stand in `notes/open/`:
+
+<details>
+<summary><b>The open functions</b></summary>
 
 | Open function | File | Differs in | What |
 |---|---|---|---|
@@ -14,16 +46,16 @@ It builds on the finished [decompilation of the build of 8 April 2001](https://g
 | Sound_Execute | `ct/game/logic/src/rin_SoundMan.c` | 15 of 73 | two addresses that ours loads too early |
 | SplitConstruct | `common/game/rdr/src/rdr_shape.c` | 0 of 163, in a natural form 61 | it only matches with a jump into a loop that never repeats, which nobody would have written |
 
+</details>
+
 NOTES.md says what has changed between the two versions, where the records come from, how the compiler was found, and which odd forms the source has and why.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copies of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
-This is an unofficial project, not connected with the game's developers or publishers.
+<a id="setup"></a>
 
-## What counts
-
-2,017 functions, 659,744 bytes, in 123 C files, and 12 files with only variables: all of the game's own code. GCC's library, newlib, Sony's and CRI's libraries and the programs of the vector units are left out.
-
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put two executables into `orig/`:
 
@@ -53,7 +85,12 @@ This is an unofficial project, not connected with the game's developers or publi
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## Working on a function
+<a id="working-on-a-function"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py Mem_Malloc                 # instructions with source lines, inlined functions, variables with registers (where the records come from: below)
@@ -82,7 +119,27 @@ build/bin/rules                                 # check src/ against the source 
 
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares the same static variables. It must also pass the [match] rules (`rules`); until then it stands in `notes/open/`, not in `src/`.
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->2,012 of 2,017 functions matched (99.75%), 656,884 of 659,744 bytes (99.57%).
+
+</details>
+<details>
+<summary><b>What counts</b></summary>
+
+2,017 functions, 659,744 bytes, in 123 C files, and 12 files with only variables: all of the game's own code. GCC's library, newlib, Sony's and CRI's libraries and the programs of the vector units are left out.
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -91,7 +148,9 @@ A function counts as matched when its length and every instruction are identical
 | Preprocessor | Sony's `2.9-ee-991111a` |
 | Flags | `-O2 -g -G8 -ffast-math -fno-common` for all files, assembler `-g -G8` |
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -110,7 +169,9 @@ A function counts as matched when its length and every instruction are identical
 | `NOTES.md` | what is known about the game and the compiler, and what is open |
 | `AGENTS.md` | the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 There are two comparers, `tools/compare.py` and `build/bin/match`, written apart from each other. They need no debug records: they go by the symbols, the code and the data of this game. Two programs test them; run `tools/compare.py` first:
 
@@ -121,10 +182,27 @@ wsl.exe -e build/bin/mutate -s src              # plant mistakes in the source: 
 
 NOTES.md, "Tests of the tools", says what came out: every change that makes a difference was noticed.
 
-The tools are those of the [older build's project](https://github.com/lemiur/crazy-taxi-usa-decomp). New here are `tools/borrow.c` and what the tools say about the origin of the records.
+The tools are those of the [older build's project](https://github.com/Byrgenwerth-Labs/crazy-taxi-usa-decomp). New here are `tools/borrow.c` and what the tools say about the origin of the records.
 
 The tools have tests of their own: `bash tools/selftest.sh FOLDER`, in WSL, where FOLDER is that of Hard Hitter Tennis's decompilation. They need that game's executable in its `orig/`, and its compiler, `ee-gcc2.96`, beside this game's.
 
-## Credits
+</details>
+<details>
+<summary><b>Credits</b></summary>
 
-The tools come from the earlier projects of the same series, [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp) first. The mathematics was found with the source of [XGIII](https://github.com/lemiur/xgiii-usa-decomp), and the names of the sound driver's commands with that of Alias.
+The tools come from the earlier projects of the same series, [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp) first. The mathematics was found with the source of [XGIII](https://github.com/Byrgenwerth-Labs/xgiii-usa-decomp), and the names of the sound driver's commands with that of Alias.
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copies of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
+This is an unofficial project, not connected with the game's developers or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
