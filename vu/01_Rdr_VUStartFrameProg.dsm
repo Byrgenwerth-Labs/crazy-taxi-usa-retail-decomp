@@ -1,0 +1,90 @@
+; VU1 frame setup. Rdr_StartFrame queues Rdr_AddDmaCallProg in rdr.c.
+; The first UNPACK supplies the normal and fog packet templates. The three-pair program seeds
+; VI14 with 1, the offset of the first vertex payload. MSCAL and FLUSH complete setup before
+; shape drawing.
+;
+; .vutext +0x03ae0..+0x03e00  (800 bytes)
+; EE addresses are bytes. MPG and branch addresses count instruction pairs.
+; Inside MPG, _$name is the EE label and name is the VU branch target.
+
+gRdr_StartFrameData:
+    DMAret 46
+    STCYCL 4, 4
+    UNPACK V4_32, 0, 46
+
+gRdr_ShapeBase:
+    GIFpacked regs={ST,RGBAQ,XYZ2}, nloop=3, eop
+
+gRdr_GifData1:
+    .float 0.0, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008000, 0x00008000, 0xffffffff, 0x00000ff0
+    .float 0.01, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008000, 0xffffffff, 0x00000ff0
+    .float 0.01, 0.01, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008640, 0xffffffff, 0x00000ff0
+    .EndGIF
+    GIFpacked regs={ST,RGBAQ,XYZ2}, nloop=3, eop
+
+gRdr_GifData2:
+    .float 0.0, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008000, 0x00008000, 0xffffffff, 0x00000ff0
+    .float 0.01, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008000, 0xffffffff, 0x00000ff0
+    .float 0.01, 0.01, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008640, 0xffffffff, 0x00000ff0
+    .EndGIF
+    GIFpacked regs={XYZF,ST,RGBAQ,XYZ2}, nloop=3, eop
+
+gRdr_GifDataFog1:
+    .word  0x00000000, 0x00000000, 0x00000000, 0x00000000
+    .float 0.0, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008000, 0x00008000, 0xffffffff, 0x00000ff0
+    .word  0x00000000, 0x00000000, 0x00000000, 0x00000000
+    .float 0.01, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008000, 0xffffffff, 0x00000ff0
+    .word  0x00000000, 0x00000000, 0x00000000, 0x00000000
+    .float 0.01, 0.01, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008640, 0xffffffff, 0x00000ff0
+    .EndGIF
+    GIFpacked regs={XYZF,ST,RGBAQ,XYZ2}, nloop=3, eop
+
+gRdr_GifDataFog2:
+    .word  0x00000000, 0x00000000, 0x00000000, 0x00000000
+    .float 0.0, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008000, 0x00008000, 0xffffffff, 0x00000ff0
+    .word  0x00000000, 0x00000000, 0x00000000, 0x00000000
+    .float 0.01, 0.0, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008000, 0xffffffff, 0x00000ff0
+    .word  0x00000000, 0x00000000, 0x00000000, 0x00000000
+    .float 0.01, 0.01, 0.01, 0.0
+    .word  0x000000ff, 0x000000ff, 0x000000ff, 0x0000007f
+    .word  0x00008640, 0x00008640, 0xffffffff, 0x00000ff0
+    .EndGIF
+    .EndUNPACK
+    .EndDmaData
+
+gRdr_EndShapeData:
+Rdr_VUStartFrameProg:
+    DMAret 2
+    VIFNOP
+
+    ; .DVP.overlay..0x0.4223461323.61.0
+    MPG 0x000, 3
+    NOP                                       IADDIU VI14, VI00, 1
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    .EndMPG
+    MSCAL 0
+    FLUSH
+    .EndDmaData
